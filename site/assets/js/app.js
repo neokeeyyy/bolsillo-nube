@@ -1,70 +1,3 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Gastos</title>
-<style>
-:root{--bg:#111111;--card:#1b1b1b;--line:#333333;--tx:#eeeeee;--mut:#999999;--acc:#ffffff}
-*{box-sizing:border-box}
-body{margin:0 auto;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));max-width:480px}
-h1{font-size:18px;font-weight:600;margin:4px 0 14px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
-.seg button{padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:14px}
-.seg button.on{border-color:var(--acc);background:#2a2a2a}
-label{display:block;font-size:12px;color:var(--mut);margin:14px 0 4px}
-input,select{width:100%;padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:16px}
-.chk{display:flex;align-items:center;gap:10px;margin-top:16px}
-.chk input{width:22px;height:22px}
-.chk label{margin:0;font-size:14px;color:var(--tx)}
-.go{width:100%;margin-top:22px;padding:14px;border:0;border-radius:6px;background:var(--acc);color:#111111;font-size:16px;font-weight:600}
-.go:disabled{opacity:.5}
-.link{background:none;border:0;color:var(--mut);font-size:13px;margin-top:22px;padding:8px 0;text-decoration:underline}
-#msg,#cmsg{margin-top:14px;text-align:center;min-height:20px}
-.hide{display:none}
-</style>
-</head>
-<body>
-
-<div id="setup" class="hide">
-  <h1>Conectar</h1>
-  <label>URL del script</label>
-  <input id="cUrl" type="url" autocapitalize="off" autocorrect="off">
-  <label>Token</label>
-  <input id="cToken" type="password" autocapitalize="off" autocorrect="off">
-  <button class="go" id="cGo" onclick="conectar()">Conectar</button>
-  <div id="cmsg"></div>
-</div>
-
-<div id="app" class="hide">
-  <h1>Registrar movimiento</h1>
-  <div class="seg" id="seg">
-    <button data-t="EGRESO" class="on">Egreso</button>
-    <button data-t="INGRESO">Ingreso</button>
-    <button data-t="ABONO">Pago a deuda</button>
-    <button data-t="DEUDA">Registrar deuda</button>
-  </div>
-
-  <div id="wMonto"><label>Monto</label><input id="monto" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>
-  <div id="wConcepto"><label>Concepto</label><input id="concepto" type="text"></div>
-  <div id="wFilaDeuda" class="hide"><label>Deuda</label><select id="filaDeuda"></select></div>
-  <div id="wEsDeuda" class="chk"><input id="esDeuda" type="checkbox"><label for="esDeuda">A crédito</label></div>
-  <div id="wRestante" class="hide"><label id="lRestante">Restante</label><input id="restante" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>
-  <label>Origen</label>
-  <input id="origen" list="origenes" type="text">
-  <datalist id="origenes"></datalist>
-  <label>Fecha</label>
-  <input id="fecha" type="datetime-local">
-  <button class="go" id="go" onclick="enviar()">Guardar</button>
-  <div id="msg"></div>
-  <button class="link" onclick="desconectar()">Cambiar conexión</button>
-</div>
-
-<script>
 var tipo = 'EGRESO';
 var cfg = null;
 try { cfg = JSON.parse(localStorage.getItem('cfg') || 'null'); } catch (e) { cfg = null; }
@@ -176,6 +109,3 @@ if (cfg && cfg.url && cfg.token){
 }
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-</script>
-</body>
-</html>

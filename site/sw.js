@@ -1,5 +1,13 @@
-const C = 'gastos-v1';
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const C = 'gastos-v2';
+const ARCHIVOS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './assets/css/app.css',
+  './assets/js/app.js',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(ARCHIVOS)));

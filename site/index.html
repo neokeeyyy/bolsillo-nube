@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>Gastos</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div id="setup" class="hide">
+  <h1>Conectar</h1>
+  <label>URL del script</label>
+  <input id="cUrl" type="url" autocapitalize="off" autocorrect="off">
+  <label>Token</label>
+  <input id="cToken" type="password" autocapitalize="off" autocorrect="off">
+  <button class="go" id="cGo" onclick="conectar()">Conectar</button>
+  <div id="cmsg"></div>
+</div>
+
+<div id="app" class="hide">
+  <h1>Registrar movimiento</h1>
+  <div class="seg" id="seg">
+    <button data-t="EGRESO" class="on">Egreso</button>
+    <button data-t="INGRESO">Ingreso</button>
+    <button data-t="ABONO">Pago a deuda</button>
+    <button data-t="DEUDA">Registrar deuda</button>
+  </div>
+
+  <div id="wMonto"><label>Monto</label><input id="monto" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>
+  <div id="wConcepto"><label>Concepto</label><input id="concepto" type="text"></div>
+  <div id="wFilaDeuda" class="hide"><label>Deuda</label><select id="filaDeuda"></select></div>
+  <div id="wEsDeuda" class="chk"><input id="esDeuda" type="checkbox"><label for="esDeuda">A crédito</label></div>
+  <div id="wRestante" class="hide"><label id="lRestante">Restante</label><input id="restante" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>
+  <label>Origen</label>
+  <input id="origen" list="origenes" type="text">
+  <datalist id="origenes"></datalist>
+  <label>Fecha</label>
+  <input id="fecha" type="datetime-local">
+  <button class="go" id="go" onclick="enviar()">Guardar</button>
+  <div id="msg"></div>
+  <button class="link" onclick="desconectar()">Cambiar conexión</button>
+</div>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
