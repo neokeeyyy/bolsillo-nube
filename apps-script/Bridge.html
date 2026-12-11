@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><base target="_top"></head>
+<body>
+<script>
+  const methods = {
+    list: (token) => google.script.run.getExpenses(token),
+    add: (token, data) => google.script.run.addExpense(token, data),
+    delete: (token, data) => google.script.run.deleteExpense(token, data.id)
+  };
+  window.addEventListener('message', (event) => {
+    if (event.source !== parent || !event.data || event.data.type !== 'expense-request') return;
+    const {id, action, token, data} = event.data;
+    const method = methods[action];
+    if (!method) { parent.postMessage({type:'expense-response', id, ok:false, error:'Operación no permitida.'}, '*'); return; }
+    let runner = google.script.run
+      .withSuccessHandler((value) => parent.postMessage({type:'expense-response', id, ok:true, value}, '*'))
+      .withFailureHandler((error) => parent.postMessage({type:'expense-response', id, ok:false, error:error.message}, '*'));
+    if (action === 'list') runner.getExpenses(token);
+    else if (action === 'add') runner.addExpense(token, data);
+    else runner.deleteExpense(token, data.id);
+  });
+  parent.postMessage({type:'expense-bridge-ready'}, '*');
+</script>
+</body>
+</html>
