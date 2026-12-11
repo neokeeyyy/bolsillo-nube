@@ -5,8 +5,8 @@ const ARCHIVOS = [
   './manifest.webmanifest',
   './assets/css/app.css',
   './assets/js/app.js',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png'
+  './assets/icon-192.png',
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', e => {
